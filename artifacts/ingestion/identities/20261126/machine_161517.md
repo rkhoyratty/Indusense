@@ -2,8 +2,8 @@
 
 - Source: /Users/reshad.khoyratty/Documents/formation/solutionia/solutionai/indusense/datas/machine.sql.txt
 - Filesize: 22.41 Ko
-- ProcessBeginAt: 08:46:21
-- ProcessEndAt: 08:46:21
+- ProcessBeginAt: 16:15:17
+- ProcessEndAt: 16:15:17
 - Charset: UTF8
 - Column types: config/column_types/machine.yaml
 - Format: SQL (postgres)
@@ -75,7 +75,7 @@
 | Colname | Infered Type |
 | ------- | ------------ |
 | maintenance_id | IDENTITY |
-| machine_code | IDENTITY |
+| machine_code | CATEGORY |
 | maintenance_at | DATETIME |
 | maintenance_type | CATEGORY |
 | action_type | CATEGORY |

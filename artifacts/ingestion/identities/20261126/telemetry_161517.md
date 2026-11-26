@@ -2,8 +2,8 @@
 
 - Source: /Users/reshad.khoyratty/Documents/formation/solutionia/solutionai/indusense/datas/telemetry.csv
 - Filesize: 7.94 Mo
-- ProcessBeginAt: 08:46:21
-- ProcessEndAt: 08:46:21
+- ProcessBeginAt: 16:15:17
+- ProcessEndAt: 16:15:17
 - Charset: ASCII
 - Column types: config/column_types/telemetry.yaml
 - Separator: virgule (,)

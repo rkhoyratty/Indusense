@@ -12,7 +12,7 @@ columns:
   incident_id: IDENTITY
   date: DATE
   time: TIME
-  operator_name: CATEGORY
+  operator_name: IDENTITY
   machine_id: IDENTITY
   severity: INTEGER
   operator_badge: IDENTITY

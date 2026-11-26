@@ -2,8 +2,8 @@
 
 - Source: /Users/reshad.khoyratty/Documents/formation/solutionia/solutionai/indusense/datas/releves_incidents.csv
 - Filesize: 134.64 Ko
-- ProcessBeginAt: 08:46:21
-- ProcessEndAt: 08:46:21
+- ProcessBeginAt: 16:15:17
+- ProcessEndAt: 16:15:17
 - Charset: UTF8
 - Column types: config/column_types/releves_incidents.yaml
 - Separator: virgule (,)
@@ -17,7 +17,7 @@
 | incident_id | IDENTITY |
 | date | DATE |
 | time | TIME |
-| operator_name | CATEGORY |
+| operator_name | IDENTITY |
 | machine_id | IDENTITY |
 | severity | INTEGER |
 | operator_badge | IDENTITY |
