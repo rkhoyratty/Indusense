@@ -1,5 +1,7 @@
 # Types des colonnes de datas/releves_incidents.csv
-# Types autorisés : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+# Format d'une colonne : <colonne>: {type: <TYPE>, hash: <true|false>}
+#   type  : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+#   hash  : true -> valeur pseudonymisée dès le bronze (SHA256(valeur + ANONYMISATION_SALT)) ; false -> valeur en clair
 #   IDENTITY  identifiant / clé (pas de statistiques)
 #   INTEGER, FLOAT            -> min, max, moyenne, médiane
 #   DATE, DATETIME, TIME      -> min, max
@@ -9,21 +11,21 @@
 source: releves_incidents.csv
 
 columns:
-  incident_id: IDENTITY
-  date: DATE
-  time: TIME
-  operator_name: IDENTITY
-  machine_id: IDENTITY
-  severity: INTEGER
-  operator_badge: IDENTITY
-  comment: TEXT
-  shift: CATEGORY
-  type_surchauffe: BOOLEAN
-  type_baisse_pression: BOOLEAN
-  type_vibration: BOOLEAN
-  type_bruit_mecanique: BOOLEAN
-  type_surconsommation: BOOLEAN
-  type_blocage_mecanique: BOOLEAN
-  type_alarme_capteur: BOOLEAN
-  type_arret_urgence: BOOLEAN
-  type_defaut_qualite: BOOLEAN
+  incident_id: {type: IDENTITY, hash: false}
+  date: {type: DATE, hash: false}
+  time: {type: TIME, hash: false}
+  operator_name: {type: CATEGORY, hash: true}
+  machine_id: {type: IDENTITY, hash: false}
+  severity: {type: INTEGER, hash: false}
+  operator_badge: {type: IDENTITY, hash: true}
+  comment: {type: TEXT, hash: false}
+  shift: {type: CATEGORY, hash: false}
+  type_surchauffe: {type: BOOLEAN, hash: false}
+  type_baisse_pression: {type: BOOLEAN, hash: false}
+  type_vibration: {type: BOOLEAN, hash: false}
+  type_bruit_mecanique: {type: BOOLEAN, hash: false}
+  type_surconsommation: {type: BOOLEAN, hash: false}
+  type_blocage_mecanique: {type: BOOLEAN, hash: false}
+  type_alarme_capteur: {type: BOOLEAN, hash: false}
+  type_arret_urgence: {type: BOOLEAN, hash: false}
+  type_defaut_qualite: {type: BOOLEAN, hash: false}

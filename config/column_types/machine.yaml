@@ -1,5 +1,7 @@
 # Types des colonnes de datas/machine.sql.txt (une section par table SQL)
-# Types autorisés : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+# Format d'une colonne : <colonne>: {type: <TYPE>, hash: <true|false>}
+#   type  : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+#   hash  : true -> valeur pseudonymisée dès le bronze (SHA256(valeur + ANONYMISATION_SALT)) ; false -> valeur en clair
 #   IDENTITY  identifiant / clé (pas de statistiques)
 #   INTEGER, FLOAT            -> min, max, moyenne, médiane
 #   DATE, DATETIME, TIME      -> min, max
@@ -10,27 +12,27 @@ source: machine.sql.txt
 
 tables:
   machine:
-    machine_code: IDENTITY
-    commissioning_date: DATE
-    max_daily_capacity: INTEGER
-    max_hourly_capacity_pieces: INTEGER
-    model: CATEGORY
-    production_line: CATEGORY
-    location: CATEGORY
-    criticality: CATEGORY
-    is_active: BOOLEAN
-    created_at: DATETIME
-    updated_at: DATETIME
+    machine_code: {type: IDENTITY, hash: false}
+    commissioning_date: {type: DATE, hash: false}
+    max_daily_capacity: {type: INTEGER, hash: false}
+    max_hourly_capacity_pieces: {type: INTEGER, hash: false}
+    model: {type: CATEGORY, hash: false}
+    production_line: {type: CATEGORY, hash: false}
+    location: {type: CATEGORY, hash: false}
+    criticality: {type: CATEGORY, hash: false}
+    is_active: {type: BOOLEAN, hash: false}
+    created_at: {type: DATETIME, hash: false}
+    updated_at: {type: DATETIME, hash: false}
 
   maintenance:
-    maintenance_id: IDENTITY
-    machine_code: IDENTITY
-    maintenance_at: DATETIME
-    maintenance_type: CATEGORY
-    action_type: CATEGORY
-    component: CATEGORY
-    description: TEXT
-    related_incident_id: IDENTITY
-    duration_hours: FLOAT
-    created_at: DATETIME
-    updated_at: DATETIME
+    maintenance_id: {type: IDENTITY, hash: false}
+    machine_code: {type: IDENTITY, hash: false}
+    maintenance_at: {type: DATETIME, hash: false}
+    maintenance_type: {type: CATEGORY, hash: false}
+    action_type: {type: CATEGORY, hash: false}
+    component: {type: CATEGORY, hash: false}
+    description: {type: TEXT, hash: false}
+    related_incident_id: {type: IDENTITY, hash: false}
+    duration_hours: {type: FLOAT, hash: false}
+    created_at: {type: DATETIME, hash: false}
+    updated_at: {type: DATETIME, hash: false}

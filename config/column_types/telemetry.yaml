@@ -1,5 +1,7 @@
 # Types des colonnes de datas/telemetry.csv
-# Types autorisés : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+# Format d'une colonne : <colonne>: {type: <TYPE>, hash: <true|false>}
+#   type  : IDENTITY, BOOLEAN, INTEGER, FLOAT, DATE, DATETIME, TIME, CATEGORY, TEXT
+#   hash  : true -> valeur pseudonymisée dès le bronze (SHA256(valeur + ANONYMISATION_SALT)) ; false -> valeur en clair
 #   IDENTITY  identifiant / clé (pas de statistiques)
 #   INTEGER, FLOAT            -> min, max, moyenne, médiane
 #   DATE, DATETIME, TIME      -> min, max
@@ -9,10 +11,10 @@
 source: telemetry.csv
 
 columns:
-  machine_id: IDENTITY
-  timestamp: DATETIME
-  temperature_c: FLOAT
-  pressure_bar: FLOAT
-  voltage_mean_v: FLOAT
-  rotation_mean_rpm: FLOAT
-  pieces_produced: INTEGER
+  machine_id: {type: IDENTITY, hash: false}
+  timestamp: {type: DATETIME, hash: false}
+  temperature_c: {type: FLOAT, hash: false}
+  pressure_bar: {type: FLOAT, hash: false}
+  voltage_mean_v: {type: FLOAT, hash: false}
+  rotation_mean_rpm: {type: FLOAT, hash: false}
+  pieces_produced: {type: INTEGER, hash: false}
